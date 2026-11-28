@@ -1,13 +1,22 @@
-// Tambahkan url pada satu item jika tersedia tautan kredensial individual.
+// courseUrl menunjuk silabus kelas. url boleh diisi dengan tautan bukti pribadi atau PDF lokal.
 window.PORTFOLIO_CERTIFICATIONS = [
-  { title: "Belajar Penerapan Machine Learning untuk Flutter", issuer: "Dicoding" },
-  { title: "Belajar Prinsip Pemrograman SOLID", issuer: "Dicoding" },
-  { title: "Belajar Fundamental Aplikasi Flutter", issuer: "Dicoding" },
-  { title: "Belajar Membuat Aplikasi Flutter untuk Pemula", issuer: "Dicoding" },
-  { title: "Memulai Pemrograman dengan Dart", issuer: "Dicoding" },
-  { title: "Memulai Dasar Pemrograman untuk Menjadi Pengembang Software", issuer: "Dicoding" },
+  { title: "Belajar Penerapan Machine Learning untuk Flutter", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/758-belajar-penerapan-machine-learning-untuk-flutter" },
+  { title: "Belajar Prinsip Pemrograman SOLID", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/169-belajar-prinsip-pemrograman-solid" },
+  { title: "Belajar Fundamental Aplikasi Flutter", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/195-belajar-fundamental-aplikasi-flutter" },
+  { title: "Belajar Membuat Aplikasi Flutter untuk Pemula", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/159-belajar-membuat-aplikasi-flutter-untuk-pemula" },
+  { title: "Memulai Pemrograman dengan Dart", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/191-memulai-pemrograman-dengan-dart" },
+  { title: "Memulai Dasar Pemrograman untuk Menjadi Pengembang Software", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/237-memulai-dasar-pemrograman-untuk-menjadi-pengembang-software" },
+  { title: "AI Praktis untuk Produktivitas", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/862-ai-praktis-untuk-produktivitas" },
+  { title: "Belajar Dasar Structured Query Language (SQL)", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/600-belajar-dasar-structured-query-language-sql" },
+  { title: "Belajar Dasar Data Science", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/615-belajar-dasar-data-science" },
+  { title: "Belajar Machine Learning untuk Pemula", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/184-belajar-machine-learning-untuk-pemula" },
+  { title: "Meniti Karier sebagai Software Developer", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/292-meniti-karier-sebagai-software-developer" },
+  { title: "Belajar Dasar Git dengan GitHub", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/317-belajar-dasar-git-dengan-github" },
+  { title: "Pengenalan ke Logika Pemrograman (Programming Logic 101)", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/302-pengenalan-ke-logika-pemrograman-programming-logic-101" },
+  { title: "Belajar Dasar Visualisasi Data", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/177-belajar-dasar-visualisasi-data" },
+  { title: "Belajar Dasar AI", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/653-belajar-dasar-ai" },
+  { title: "Memulai Pemrograman dengan Python", issuer: "Dicoding", courseUrl: "https://www.dicoding.com/academies/86-memulai-pemrograman-dengan-python" },
   { title: "SQL (Intermediate)", issuer: "HackerRank" },
-  { title: "AI Praktis untuk Produktivitas", issuer: "Dicoding" },
   { title: "Data Analyst Project: Business Decision Research", issuer: "DQLab" },
   { title: "Data Quality with Python for Beginner", issuer: "DQLab" },
   { title: "Machine Learning with Python for Beginner", issuer: "DQLab" },
@@ -17,6 +26,5 @@ window.PORTFOLIO_CERTIFICATIONS = [
   { title: "Fundamental SQL Using INNER JOIN and UNION", issuer: "DQLab" },
   { title: "Python for Data Professional Beginner - Part 2", issuer: "DQLab" },
   { title: "Python Fundamental for Data Science", issuer: "DQLab" },
-  { title: "Belajar Dasar Structured Query Language (SQL)", issuer: "Dicoding" },
-  { title: "Belajar Dasar Data Science", issuer: "Dicoding" }
+  { title: "Sertifikat Praktik Kerja Lapangan / Magang", issuer: "Bank Sleman", url: "assets/dokumen/sertifikat-magang-bank-sleman.pdf" }
 ];

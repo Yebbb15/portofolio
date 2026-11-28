@@ -12,6 +12,7 @@
   let expanded = false;
   let currentProject = null;
   let opener = null;
+  let returnHash = "#proyek";
   const years = projects.map(project => Number(project.year)).filter(year => Number.isInteger(year) && year > 0);
   if (years.length) {
     const label = document.getElementById("project-years");
@@ -39,11 +40,17 @@
   }
   function externalLink(label, url) {
     if (!url) return null;
-    let destination;
-    try { destination = new URL(url); } catch { return null; }
-    if (!["https:", "http:"].includes(destination.protocol)) return null;
+    let href;
+    if (/^assets\/[\w./-]+$/.test(url) && !url.includes("..")) {
+      href = url;
+    } else {
+      let destination;
+      try { destination = new URL(url); } catch { return null; }
+      if (!["https:", "http:"].includes(destination.protocol)) return null;
+      href = destination.href;
+    }
     const link = element("a", "text-link", label);
-    link.href = destination.href;
+    link.href = href;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     return link;
@@ -55,10 +62,44 @@
     desktop: ["monitor-cellphone", "#241c34", "#885b9e", "#edd0fb"],
     data: ["chart-box-outline", "#132433", "#39749b", "#a3e2ff"]
   };
+  function formatPercent(value) {
+    return value.toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+  }
+
   function fallbackVisual(key) {
-    const [symbol, base, glow, color] = visuals[key] || visuals.trends;
     const visual = element("div", "abstract-cover");
     visual.setAttribute("aria-hidden", "true");
+    if (key === "bank") {
+      visual.classList.add("bank-cover");
+      const panel = element("div", "mini-console");
+      panel.append(element("span", "window-line", "Alur data operasional"));
+      [["database-outline","SQL","Pengambilan data"], ["check","Validasi","Pemeriksaan kualitas"], ["chart-box-outline","Metabase","Pemantauan indikator"]].forEach(([symbol,title,note]) => {
+        const row = element("div", "flow-row");
+        row.append(icon(symbol), element("b", "", title), element("span", "", note));
+        panel.append(row);
+      });
+      visual.append(panel);
+      return visual;
+    }
+    if (key === "research") {
+      visual.classList.add("research-cover");
+      const panel = element("div", "mini-console");
+      panel.append(element("span", "window-line", "Akurasi model"));
+      const research = window.PORTFOLIO_RESEARCH;
+      research.models.forEach((name,index) => {
+        const score = research.metrics[0].values[index];
+        const row = element("div", "mini-score");
+        const fill = element("i");
+        fill.style.width = score + "%";
+        const track = element("span", "mini-track");
+        track.append(fill);
+        row.append(element("b","",name), track, element("small","",formatPercent(score)));
+        panel.append(row);
+      });
+      visual.append(panel);
+      return visual;
+    }
+    const [symbol, base, glow, color] = visuals[key] || visuals.trends;
     visual.style.setProperty("--cover-base", base);
     visual.style.setProperty("--cover-glow", glow);
     visual.style.setProperty("--cover-color", color);
@@ -82,14 +123,14 @@
     }
     const body = element("div", "project-body");
     const meta = element("div", "project-meta");
-    meta.append(element("span", "", project.demo ? "Demo · Data simulasi" : project.category), element("span", "", project.year));
+    meta.append(element("span", "", project.demo === "coffee" ? "Demo mandiri" : project.category), element("span", "", project.year));
     const title = element("h3");
     const link = element("a", "project-title-link", project.title);
     link.href = "#proyek/" + encodeURIComponent(project.id);
     link.setAttribute("aria-haspopup", "dialog");
-    link.addEventListener("click", event => {
-      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) opener = link;
-    });
+    const detailIcon = element("span", "case-open-icon");
+    detailIcon.append(icon("eye-outline"));
+    cover.append(detailIcon);
     title.append(link);
     body.append(meta, title, element("p", "", project.summary), tags(project.tools));
     article.append(cover, body);
@@ -128,9 +169,52 @@
   });
   refreshProjects();
 
+  function mountResearch(host) {
+    const research = window.PORTFOLIO_RESEARCH;
+    const heading = element("h3", "", "Bandingkan hasil uji");
+    const caption = element("p", "chart-caption", "Rata-rata tiga seed pada 2.791 citra uji. Skala 0–100%.");
+    const picker = element("div", "metric-picker");
+    picker.setAttribute("role", "group");
+    picker.setAttribute("aria-label", "Pilih metrik evaluasi");
+    const chart = element("div", "research-chart");
+    chart.setAttribute("aria-live","polite");
+    const source = element("p", "chart-source", "Sumber: Tabel 3 naskah penelitian S1 Abiyyu Daib Rizqullah, 2026.");
+    function select(index) {
+      const metric = research.metrics[index];
+      Array.from(picker.children).forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+      const rows = research.models.map((name, i) => {
+        const value = metric.values[i];
+        const row = element("div", "score-row");
+        const track = element("div", "score-track");
+        track.setAttribute("aria-hidden","true");
+        const fill = element("i");
+        fill.style.width = value + "%";
+        track.append(fill);
+        row.append(element("span","",name), track, element("strong","",formatPercent(value)));
+        return row;
+      });
+      chart.replaceChildren(element("p", "metric-note", metric.note), ...rows);
+    }
+    research.metrics.forEach((metric, i) => {
+      const button = element("button", "filter", metric.label);
+      button.type = "button";
+      button.addEventListener("click", () => select(i));
+      picker.append(button);
+    });
+    host.append(heading, caption, picker, chart, source);
+    select(0);
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[href^='#proyek/']");
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      opener = link;
+      returnHash = location.hash.startsWith("#proyek/") ? "#proyek" : (location.hash || "#proyek");
+    }
+  });
   function closeProject() {
     if (location.hash.startsWith("#proyek/")) {
-      try { history.replaceState(null, "", "#proyek"); }
+      try { history.replaceState(null, "", returnHash); }
       catch { location.hash = "proyek"; }
     }
     if (dialog.open) dialog.close();
@@ -152,14 +236,25 @@
     const title = element("h2", "", project.title);
     title.id = "dialog-title";
     detail.replaceChildren(context, title, element("p", "detail-text", project.detail || project.summary), tags(project.tools));
+    if (project.role) {
+      detail.append(element("h3", "case-label", "Peran saya"), element("p", "detail-text", project.role));
+    }
+    if (project.highlights?.length) {
+      const list = element("ul", "detail-list");
+      project.highlights.forEach(value => list.append(element("li", "", value)));
+      detail.append(element("h3", "case-label", "Cara saya mengerjakannya"), list);
+    }
+    if (project.result) {
+      detail.append(element("h3", "case-label", "Hasil"), element("p", "detail-text", project.result));
+    }
     if (project.demo === "coffee") {
       const host = element("div");
       detail.append(host);
       window.CoffeeDashboard.mount(host);
-    } else if (project.highlights?.length) {
-      const list = element("ul", "detail-list");
-      project.highlights.forEach(value => list.append(element("li", "", value)));
-      detail.append(list);
+    } else if (project.demo === "research") {
+      const host = element("section", "research-panel");
+      detail.append(host);
+      mountResearch(host);
     }
     const link = externalLink(project.linkLabel || "Buka proyek", project.url);
     if (link) detail.append(link);
@@ -190,30 +285,26 @@
       grouped.get(cert.issuer).push(cert);
     });
     const host = document.getElementById("cert-groups");
-    document.getElementById("cert-summary").textContent = certifications.length + " sertifikat di bidang analisis data, SQL, AI, dan pengembangan aplikasi.";
+    document.getElementById("cert-summary").textContent = "Saya menyelesaikan " + certifications.filter(cert => cert.issuer === "Dicoding").length + " kelas Dicoding. Pilih penerbit untuk melihat daftar kelas, kredensial SQL, dan bukti magang.";
     Array.from(grouped).sort((a,b) => b[1].length - a[1].length).forEach(([issuer, items]) => {
-      const expandable = items.length > 1;
-      const group = element(expandable ? "details" : "article", "cert-group");
-      const head = element(expandable ? "summary" : "div", "cert-head");
+      const group = element("details", "cert-group");
+      const head = element("summary", "cert-head");
       const name = element("span", "issuer-name");
-      const lines = element("span", "issuer-text");
-      lines.append(element("b", "", issuer), element("span", "cert-example", items[0].title));
-      name.append(icon("certificate-outline"), lines);
-      head.append(name, element("span", "cert-count", items.length + " sertifikat"));
-      if (expandable) head.append(icon("plus"));
+      name.append(icon("certificate-outline"), element("b", "", issuer));
+      head.append(name, element("span", "cert-count", items.length + (issuer === "Dicoding" || issuer === "DQLab" ? " kelas" : " kredensial")), icon("plus"));
       group.append(head);
-      if (expandable) {
-        const list = element("ul");
-        items.forEach(cert => {
-          const item = element("li");
-          item.append(externalLink(cert.title, cert.url) || document.createTextNode(cert.title));
-          list.append(item);
-        });
-        group.append(list);
-      } else {
-        const link = externalLink("Lihat kredensial", items[0].url);
-        if (link) group.append(link);
-      }
+      const list = element("ul", "credential-list");
+      items.forEach(cert => {
+        const item = element("li");
+        item.append(element("span", "", cert.title));
+        const link = cert.url ? externalLink("Lihat bukti", cert.url) : externalLink("Silabus", cert.courseUrl);
+        if (link) {
+          link.setAttribute("aria-label", (cert.url ? "Lihat bukti" : "Buka silabus") + " — " + cert.title);
+          item.append(link);
+        }
+        list.append(item);
+      });
+      group.append(list);
       host.append(group);
     });
   }

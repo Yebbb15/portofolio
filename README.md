@@ -1,56 +1,59 @@
 # Portofolio Abiyyu Daib Rizqullah
 
-Website statis dengan HTML, CSS, dan JavaScript. Foto, CV, font, serta ilustrasi 3D tersimpan di proyek ini. Nama proyek, kategori, teknologi, dan sertifikat dapat diubah tanpa menyunting desain.
+Portofolio profesional berbahasa Indonesia untuk posisi Data Analyst, ITMIS, dan IT Support. Website statis ini menyimpan foto, font, ilustrasi 3D, CV, dan dokumen magang di dalam folder `public`.
 
-## Buka di komputer
+## Memperbarui website di Vercel
 
-Ekstrak ZIP, lalu buka `public/index.html` di browser. Untuk melihatnya melalui server lokal, jalankan perintah berikut dari folder yang berisi `vercel.json`.
+1. Ekstrak seluruh isi ZIP ke satu folder di komputer.
+2. Buka [Yebbb15/portofolio](https://github.com/Yebbb15/portofolio). Gunakan **Add file → Upload files** dan unggah isi hasil ekstraksi ke tingkat teratas repositori. Di sana harus terlihat folder `public/`, `licenses/`, serta file `README.md` dan `vercel.json`.
+3. Commit ke branch baru bila ingin meninjau perubahan dengan pull request. Gabungkan revisi ke `main` saat siap menerbitkan. Commit langsung ke `main` juga dapat digunakan.
+4. Pada proyek portofolio yang sudah ada di Vercel, periksa **Settings → Git** untuk melihat repositori yang terhubung. Jika `main` merupakan branch produksi, commit tersebut akan memicu deployment. Setelah deployment produksi berstatus **Ready**, buka domain portofoliomu.
+
+Jika mengatur proyek dari awal, gunakan preset **Other**, pilih root yang memuat `vercel.json`, kosongkan Build Command, dan gunakan Output Directory `public`. [Dokumentasi integrasi GitHub](https://vercel.com/docs/git/vercel-for-github).
+
+## Pratinjau lokal
+
+Buka `public/index.html` setelah mengekstrak semua file. Bila Python tersedia, perintah berikut juga dapat dijalankan dari folder yang memuat `vercel.json`.
 
 ```sh
 python -m http.server 8000 --directory public
 ```
 
-Buka `http://localhost:8000`. Di Windows, perintah `py -m http.server 8000 --directory public` juga dapat digunakan.
+Buka `http://localhost:8000`. Di Windows, `py` bisa digunakan sebagai pengganti `python`.
 
-## Deploy ke Vercel
+## Menambah studi kasus
 
-1. Masukkan isi folder hasil ekstraksi ke repositori GitHub milikmu. Letakkan `vercel.json`, folder `public`, dan README ini di tingkat teratas repositori.
-2. Di Vercel, buat **New Project**, lalu impor repositori tersebut.
-3. Gunakan **Framework Preset** bernilai **Other**, **Root Directory** pada folder yang memuat `vercel.json`, **Build Command** kosong, dan **Output Directory** bernilai `public`. Folder output telah diatur di `vercel.json`.
-4. Pilih **Deploy**, lalu buka alamat yang diberikan Vercel. Setelah itu, perubahan yang di-push ke branch produksi akan memicu deployment berikutnya.
-
-Panduan Vercel tersedia di [Build configuration](https://vercel.com/docs/builds/configure-a-build).
-
-## Tambah proyek
-
-1. Jika memiliki gambar sampul, simpan di `public/assets/art/`. Gunakan nama file sederhana, misalnya `penjualan-toko.webp`.
-2. Buka `public/data/projects.js`. Salin satu objek di dalam daftar, lalu ubah nilainya. Pisahkan setiap objek dengan koma.
-3. Gunakan `id` unik, huruf kecil, dan tanda hubung. Nama kategori baru langsung muncul pada filter. Tiga objek teratas menjadi proyek pilihan. Seluruh proyek tersedia melalui tombol **Lihat semua proyek**.
-4. Untuk menambahkan demo, repositori, atau karya yang sudah dapat diakses pengunjung, isi `url` dengan alamat HTTPS milikmu dan `linkLabel` dengan teks tombol. Hapus kedua kolom tersebut apabila tidak diperlukan.
-
-Gunakan contoh ini untuk menulis proyekmu sendiri.
+Buka `public/data/projects.js` dan tambahkan satu objek pada array `PORTFOLIO_PROJECTS`. Berikan `id` unik agar setiap studi kasus memiliki tautan permanen dengan pola `#proyek/id-proyek`. Urutan tiga objek teratas menentukan proyek pilihan. Kategori baru otomatis menjadi pilihan filter.
 
 ```js
 {
-  id: "analisis-penjualan-toko",
-  title: "Analisis penjualan toko",
-  category: "Data",
+  id: "analisis-penjualan",
+  title: "Analisis penjualan",
+  category: "Data & BI",
   context: "Proyek mandiri",
   year: "2026",
-  cover: "assets/art/penjualan-toko.webp",
-  summary: "Ringkasan satu kalimat tentang masalah yang dipecahkan.",
-  tools: ["Python", "SQL"],
-  detail: "Jelaskan sumber data, peranmu, dan hasil yang dapat digunakan.",
-  highlights: ["Langkah penting pertama.", "Temuan atau hasil akhir."]
+  summary: "Ringkasan pertanyaan yang dijawab dan luaran proyek.",
+  tools: ["SQL", "Python"],
+  detail: "Kebutuhan pengguna atau pertanyaan analisis.",
+  role: "Kontribusi pribadi dalam proyek.",
+  highlights: ["Langkah pengolahan.", "Cara memeriksa hasil."],
+  result: "Temuan atau hasil yang dapat dibuktikan."
 }
 ```
 
-Kolom `cover` bersifat opsional. Tanpa sampul, website menampilkan ilustrasi bawaan. Setiap detail proyek bisa dibagikan melalui bagian URL `#proyek/id-proyek`.
+Pisahkan objek dengan koma. Untuk sampul khusus, simpan gambar di `public/assets/art/` dan tambahkan properti `cover` dengan nilai seperti `assets/art/nama-gambar.webp`. Tambahkan `url` dan `linkLabel` untuk repositori, demo, atau PDF pendukung. Ilustrasi bawaan akan tampil untuk proyek tanpa berkas sampul.
 
-## Perbarui sertifikasi dan profil
+## Memperbarui informasi
 
-- **Sertifikasi** tersimpan di `public/data/certifications.js`. Setiap entri memuat `title` dan `issuer`. Tambahkan `url` bila memiliki tautan kredensial individual. Jumlah sertifikat dan kelompok penerbit menyesuaikan otomatis.
-- **Keahlian, pengalaman, kontak, dan profil** dapat diubah di `public/index.html`.
-- **Foto dan CV** berada di `public/assets/abiyyu-daib.webp` dan `public/assets/CV-Abiyyu-Daib-Rizqullah.pdf`. Ganti file dengan nama yang sama untuk memperbaruinya.
-- **Demo kedai kopi** di `public/coffee.js` menggunakan transaksi simulasi. Perhitungan omzet, jumlah transaksi, rata-rata belanja, grafik, dan urutan menu berasal dari data yang sama.
-- **Tampilan** ada di `public/style.css`. Warna utama terdapat di bagian `:root`. Keterangan lisensi font dan ikon terdapat di folder `licenses/`.
+| Konten | Lokasi |
+| --- | --- |
+| Profil, keahlian, pengalaman, bootcamp, dan kontak | `public/index.html` |
+| Proyek, tautan repositori, dan hasil eksperimen riset | `public/data/projects.js` |
+| Daftar kelas, penerbit, dan kredensial | `public/data/certifications.js` |
+| Foto, CV, dan dokumen magang | `public/assets/` dan `public/assets/dokumen/` |
+| Tampilan dan interaksi | `public/style.css` dan `public/app.js` |
+| Demo penjualan dengan data simulasi | `public/coffee.js` |
+
+Dalam daftar sertifikasi, `courseUrl` mengarah ke silabus kelas. Gunakan `url` untuk dokumen pribadi atau halaman verifikasi sertifikat. Jumlah kelas dan pengelompokan penerbit akan mengikuti isi daftar.
+
+Grafik deteksi deepfake menggunakan nilai rata-rata tiga eksperimen dari Tabel 3 naskah penelitian. Ilustrasi Bank Sleman menggambarkan alur kerja. PDF yang diletakkan di folder `public` dapat dibuka pengunjung saat website tayang.
